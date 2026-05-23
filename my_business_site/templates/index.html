@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Joshan Clothing Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Joshan Clothing Store</h1>
+    
+    <div class="review-box">
+        <form action="/submit" method="POST">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <label>Product Bought:</label>
+            <input type="text" name="product" required>
+            <label>Rating:</label>
+            <div class="star-rating">
+                <input type="radio" name="stars" value="5" id="s5"><label for="s5">★</label>
+                <input type="radio" name="stars" value="4" id="s4"><label for="s4">★</label>
+                <input type="radio" name="stars" value="3" id="s3"><label for="s3">★</label>
+                <input type="radio" name="stars" value="2" id="s2"><label for="s2">★</label>
+                <input type="radio" name="stars" value="1" id="s1"><label for="s1">★</label>
+            </div>
+            <label>Review:</label>
+            <textarea name="review" required></textarea>
+            <button type="submit">Send Review</button>
+        </form>
+    </div>
+
+    <div class="display-area">
+        <h2>Customer Reviews</h2>
+        {% for r in reviews %}
+            <div class="card">
+                <h3>{{ r.product }}</h3>
+                <p><strong>{{ r.name }}</strong></p>
+                <div class="stars-display">
+                    {% for i in range(r.stars) %}★{% endfor %}{% for i in range(5 - r.stars) %}☆{% endfor %}
+                </div>
+                <p>"{{ r.review }}"</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
